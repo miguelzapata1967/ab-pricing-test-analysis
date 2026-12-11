@@ -3,13 +3,16 @@
 # ===========================================================================================
 
 import pandas as pd
+from pathlib import Path
+
+CSV_DIR = Path(__file__).resolve().parent / 'CSVs'
 
 # ===========================================================================================
 #  Importing dataframes 
 # ===========================================================================================
 
-db1 = pd.read_csv(r'C:\Users\mexar\OneDrive\DE_Academy\A_B_Testing\CSVs\test_results.csv')
-db2 = pd.read_csv(r'C:\Users\mexar\OneDrive\DE_Academy\A_B_Testing\CSVs\user_table.csv')
+db1 = pd.read_csv(CSV_DIR / 'test_results.csv')
+db2 = pd.read_csv(CSV_DIR / 'user_table.csv')
 
 # ===========================================================================================
 #  checking dataframes structure and data types
@@ -59,7 +62,7 @@ print(mismatched_df.head())
 #  exporting mismatched records
 # ===========================================================================================
 
-mismatched_df.to_csv( r'C:\Users\mexar\OneDrive\DE_Academy\A_B_Testing\CSVs\mismatched_records.csv', index=False)
+mismatched_df.to_csv( CSV_DIR / 'mismatched_records.csv', index=False)
 
 # ===========================================================================================
 #  creating clean dataframe for A/B testing
@@ -134,7 +137,7 @@ print('\nTOTAL INVALID TIMESTAMPS:', len(invalid_timestamps_df))
 # ===========================================================================================
 
 invalid_timestamps_df.to_csv(
-    r'C:\Users\mexar\OneDrive\DE_Academy\A_B_Testing\CSVs\invalid_timestamps.csv',
+    CSV_DIR / 'invalid_timestamps.csv',
     index=False
 )
 
